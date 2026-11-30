@@ -17,7 +17,7 @@ export const STORE_NAMES = {
 } as const;
 
 // 1 プロジェクトあたりの参考画像の上限枚数
-export const MAX_REFERENCE_IMAGES_PER_PROJECT = 10;
+export const MAX_REFERENCE_IMAGES_PER_PROJECT = 12;
 
 // ユーザープロフィールの固定キー（User.id は number なのでローカルユーザーは 0 で固定）
 export const CURRENT_USER_KEY = 0;

@@ -14,6 +14,7 @@ import { use } from "react";
 
 import { HOST_URL } from "@/logic/url";
 import ArtLightbox from "@/components/minor/ArtLightbox";
+import ReferenceBoard from "@/components/ReferenceBoard"
 
 function pad2(n: number) {
   return String(n).padStart(2, "0");
@@ -48,10 +49,15 @@ export default function ProjectDetailPage({
   
   // ギャラリー用: Blobから生成した Object URL を安全に保持する State
   const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+
+  // 参照画像モーダル開閉用
+  const [isOpen,setIsOpen] = useState(false);
   
 
+  // loading の初期値は true なので Loading 表示は初回だけ。
+  // focus 時の再読み込みで loading を true に戻すと画面ごとアンマウントされ、
+  // ファイル選択ダイアログを閉じた直後の onChange が届かなくなる（ReferenceBoard の input が消える）
   const refresh = async () => {
-    setLoading(true);
     const isApiMode = process.env.NEXT_PUBLIC_API_MODE === "true";
 
     const [nextProjects, nextCommits] = await Promise.all([
@@ -448,6 +454,8 @@ export default function ProjectDetailPage({
         ) : null}
       </section>
 
+      <button className="border border-radius cursor-pointer" onClick={() => setIsOpen(true)}>参照開閉</button>
+
       <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
           <div className="overflow-hidden rounded-xl border border-slate-200">
             {lastCommitImageUrl && (
@@ -662,13 +670,15 @@ export default function ProjectDetailPage({
 
                 <div className="text-xs text-slate-400 mt-2 text-center font-medium">
         {new Date(c.endedAt).toLocaleDateString()}
-      </div>
-    </div>
-    );
-  })}
           </div>
-        )}
-      </section>
+        </div>
+        );
+        })}
+              </div>
+            )}
+        </section>
+
+      <ReferenceBoard projectId={projectId} open={isOpen} onClose={() => setIsOpen(false)} />
     </main>
   );
 }

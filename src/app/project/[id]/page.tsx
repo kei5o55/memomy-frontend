@@ -455,16 +455,17 @@ export default function ProjectDetailPage({
       </section>
 
       <button className="border border-radius cursor-pointer" onClick={() => setIsOpen(true)}>参照開閉</button>
-
-      <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+      
+      {lastCommitImageUrl ? (
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
           <div className="overflow-hidden rounded-xl border border-slate-200">
-            {lastCommitImageUrl && (
-              <ArtLightbox
-              src={lastCommitImageUrl}
-              alt="project Image"
-            />)}
+            <ArtLightbox
+            src={lastCommitImageUrl}
+            alt="project-Image"
+            />
           </div>
-      </section>
+        </section>
+      ): null}
 
       {/* プロジェクトメモ */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">

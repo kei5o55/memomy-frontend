@@ -13,7 +13,6 @@ import {
   loadCommitsIdb,
   addCommitIdb,
   clearSessionsIdb,
-  countReferenceImagesIdb,
   loadReferenceImagesIdb,
 } from "../../../logic/storage-idb";
 import { loadProjects,loadCommits,createCommit,} from "../../../logic/api-request";
@@ -126,7 +125,7 @@ export default function TimerPage({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, []);//初回マウント時に読み込みたい（該当projectIdの参考画像とか）ので、ここは空配列でok
 
   const projectCommits =useMemo(
     ()=>commits.filter((s)=>s.projectId===projectId),[commits,projectId]

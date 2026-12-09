@@ -32,6 +32,7 @@ export type User = {
   //todo?: string[];//ユーザごとの作業todo(ラフ・線画みたいな)
   createdAt?: number;
   updatedAt?: number;
+  routineMenu?: string;//dailyRoutineスケジュール（未設定でも可）毎日ルーティン記録のまとめ表示時に使う。
 };
 
 export type Project = {
@@ -45,8 +46,6 @@ export type Project = {
   pomodoroBreakMinutes?: number;
   completed:boolean;
 };
-
-
 
 export type WorkSessionStatus = "running" | "paused";
 
@@ -81,8 +80,13 @@ export type Commit = {
   durationMs: number;
   note?: string;
   image?: CommitImage | null;
-  routine?: boolean;
 };
+
+export type routineLog ={
+  id: string;
+  note?: string:
+  image: CommitImage;//既存のcommit機能とほぼ一緒（バックエンドでのフィルタなどえ変えたいだけ）なので流用
+}
 
 // プロジェクトごとの参考画像（IndexedDB のみに保存。API には送らない）
 export type ProjectReferenceImage = {
@@ -127,6 +131,7 @@ export type CalendarCell = {
   dueProjects: Project[]; // 納期がその日のプロジェクト
   memos: CalendarMemo[];
   commits: Commit[];
+  routineLog: routineLog;//1日ひとつの想定
   schedules?: DaySchedule[];
 };
 

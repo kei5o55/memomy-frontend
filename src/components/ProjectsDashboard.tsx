@@ -63,7 +63,6 @@ export default function ProjectsDashboard() {
   const [targetProjectId, setTargetProjectId] = useState<string | null>(null);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [isTestOpen,setIsTestOpen] = useState(false);
   
   // 削除確認モーダル用の State
   const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
@@ -111,9 +110,6 @@ export default function ProjectsDashboard() {
     return () => window.removeEventListener("focus", onFocus);
   }, []);
 
-  const handleTestOpen = () => {
-    setIsTestOpen(true)
-  };
 
   // ダイレクトコミットモーダルを開く処理
   const handleOpenDirectCommit = (project: Project) => {
@@ -569,9 +565,6 @@ export default function ProjectsDashboard() {
         onSaveAndContinue={() => {}}
       />
 
-      <div className="space-y-6 pt-4 border-t border-slate-200" />
-      <button onClick={handleTestOpen} className="cursor-pointer border border-zinc-500">testopen</button>
-      <ShareModal open={isTestOpen} onCancel={()=>{setIsTestOpen(false)}} commits={commitsAll} projects={projects}></ShareModal>
     </main>
   );
 }

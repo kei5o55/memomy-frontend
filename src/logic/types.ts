@@ -81,6 +81,7 @@ export type Commit = {
   durationMs: number;
   note?: string;
   image?: CommitImage | null;
+  routine?: boolean;
 };
 
 // プロジェクトごとの参考画像（IndexedDB のみに保存。API には送らない）

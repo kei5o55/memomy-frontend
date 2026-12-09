@@ -139,17 +139,6 @@ export default function ScheduleCalendar({
                       </div>
                     )}
 
-                    {/* 進行中プロジェクト 
-                    {cell.projects.slice(0, 1).map((project) => (
-                      <div
-                        key={project.id}
-                        className="truncate rounded px-1.5 py-0.5 text-[10px] font-medium text-white shadow-xs"
-                        title={project.name}
-                      >
-                        {project.name}
-                      </div>
-                    ))}*/}
-
                     {/* メモ */}
                     {cell.memos.slice(0, 1).map((memo) => (
                       <div
@@ -172,6 +161,8 @@ export default function ScheduleCalendar({
                       </span>
                     </div>
                   )}
+                  {/* 毎日作業バッジ */}
+                  
                 </div>
               </button>
             );

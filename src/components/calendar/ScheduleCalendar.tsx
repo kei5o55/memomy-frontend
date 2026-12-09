@@ -162,7 +162,8 @@ export default function ScheduleCalendar({
                     </div>
                   )}
                   {/* 毎日作業バッジ */}
-                  
+                  {/*{cell.routine} として、routinelogがあるセルはチェックを付ける（logic/calendarを編集)*/}
+                  <span className="h-1.5 w-1.5  bg-emerald-400"/>
                 </div>
               </button>
             );
